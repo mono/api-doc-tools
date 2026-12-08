@@ -62,6 +62,12 @@ _mdoc_ has integration tests implemented as [`make` targets](mdoc/Makefile). You
   
  Depending on the change that you're making, it might cause the output to change (for example, if changing a formatter to reflect a new language feature); in those cases, when you make that change and run the integration tests, you will get a number of failures ... you will have to update the test xml files to reflect the new file changes.
 
+The value-type constraint regression can be run with
+`make -C mdoc check-monodocer-value-type-constraints` after building mdoc.
+It requires the .NET SDK to compile the C# 7.3 enum/unmanaged constraint fixture.
+The check generates C#, VB.NET, F# and C++/CLI signatures and compares the XML
+before and after a second update, including plain `struct` and reference-type controls.
+
 ### Pull Request
 
 Create a fork against the [api-doc-tools](https://github.com/mono/api-doc-tools/pulls) repository. As mentioned previously, all tests should pass, and the code will be reviewed, discussed, and merged from there. *Please be ready to address any issues* brought up during code review.
