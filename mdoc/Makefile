@@ -135,7 +135,10 @@ Test/DocTest.dll-v2:
 
 Test/DocTest-enumerations.dll: 
 	$(CSCOMPILE) $(TEST_CSCFLAGS) -unsafe -debug -optimize -target:library -out:$@ Test/DocTest-enumerations.cs
-	
+
+Test/ValueTypeConstraints/bin/$(CONFIGURATION)/netstandard2.0/ValueTypeConstraints.dll: Test/ValueTypeConstraints/ValueTypeConstraints.csproj Test/ValueTypeConstraints/ConstraintSamples.cs
+	dotnet build Test/ValueTypeConstraints/ValueTypeConstraints.csproj --configuration $(CONFIGURATION) --nologo
+
 Test/DocTest-embedded-type.dll: 
 	$(CSCOMPILE) $(TEST_CSCFLAGS) -unsafe -debug -optimize -target:library -out:$@ Test/DocTest-embedded-type.cs
 
@@ -532,6 +535,14 @@ check-monodocer-enumerations:
 	$(MAKE) Test/DocTest-enumerations.dll
 	$(MONO) $(PROGRAM) update -o Test/en.actual Test/DocTest-enumerations.dll
 	$(DIFF) Test/en.expected-enumerations Test/en.actual
+
+.PHONY: check-monodocer-value-type-constraints
+check-monodocer-value-type-constraints: Test/ValueTypeConstraints/bin/$(CONFIGURATION)/netstandard2.0/ValueTypeConstraints.dll
+	-rm -Rf Test/en.actual-value-type-constraints
+	$(MONO) $(PROGRAM) update --index=false -o Test/en.actual-value-type-constraints Test/ValueTypeConstraints/bin/$(CONFIGURATION)/netstandard2.0/ValueTypeConstraints.dll -lang vb.net -lang fsharp -lang c++/cli
+	$(DIFF) Test/en.expected-value-type-constraints Test/en.actual-value-type-constraints
+	$(MONO) $(PROGRAM) update --index=false -o Test/en.actual-value-type-constraints Test/ValueTypeConstraints/bin/$(CONFIGURATION)/netstandard2.0/ValueTypeConstraints.dll -lang vb.net -lang fsharp -lang c++/cli
+	$(DIFF) Test/en.expected-value-type-constraints Test/en.actual-value-type-constraints
 
 check-monodocer-update: 
 	find Test/en.expected -name \*.xml -exec rm "{}" \;
@@ -943,6 +954,7 @@ check-doc-tools:  \
 	check-monodocer-membergroup \
 	check-monodocer-ignore-invalid-assemblies \
 	check-monodocer-enumerations \
+	check-monodocer-value-type-constraints \
 	check-monodocer-dropns-multi \
 	check-monodocer-dropns-multi-withexisting \
 	check-monodocer-frameworks \

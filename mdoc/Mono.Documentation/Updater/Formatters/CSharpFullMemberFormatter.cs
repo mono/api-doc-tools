@@ -319,11 +319,7 @@ namespace Mono.Documentation.Updater.Formatters
             foreach (GenericParameter genArg in genArgs)
             {
                 GenericParameterAttributes attrs = genArg.Attributes;
-#if NEW_CECIL
-                Mono.Collections.Generic.Collection<GenericParameterConstraint> constraints = genArg.Constraints;
-#else
-                IList<TypeReference> constraints = genArg.Constraints;
-#endif
+                IList<TypeReference> constraints = GetExplicitTypeConstraints (genArg);
                 if (attrs == GenericParameterAttributes.NonVariant && constraints.Count == 0)
                     continue;
 
@@ -346,19 +342,13 @@ namespace Mono.Documentation.Updater.Formatters
                     buf.Append ("struct");
                     comma = true;
                 }
-                if (constraints.Count > 0 && !isvt)
+                if (constraints.Count > 0)
                 {
                     if (comma)
                         buf.Append (", ");
-#if NEW_CECIL
-                    buf.Append (GetTypeName (constraints[0].ConstraintType));
-                    for (int i = 1; i < constraints.Count; ++i)
-                        buf.Append (", ").Append (GetTypeName (constraints[i].ConstraintType));
-#else
                     buf.Append (GetTypeName (constraints[0]));
                     for (int i = 1; i < constraints.Count; ++i)
                         buf.Append (", ").Append (GetTypeName (constraints[i]));
-#endif
                     
                 }
                 if (isnew && !isvt)

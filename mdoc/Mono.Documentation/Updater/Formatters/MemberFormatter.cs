@@ -501,6 +501,17 @@ namespace Mono.Documentation.Updater
             return args;
         }
 
+        protected static IList<TypeReference> GetExplicitTypeConstraints (GenericParameter parameter)
+        {
+#if NEW_CECIL
+            IEnumerable<TypeReference> constraints = parameter.Constraints.Select (constraint => constraint.ConstraintType);
+#else
+            IEnumerable<TypeReference> constraints = parameter.Constraints;
+#endif
+            return constraints.Where (constraint => !parameter.HasNotNullableValueTypeConstraint ||
+                constraint.GetElementType ().FullName != "System.ValueType").ToList ();
+        }
+
         protected virtual StringBuilder AppendGenericTypeConstraints (StringBuilder buf, TypeReference type)
         {
             return buf;

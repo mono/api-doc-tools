@@ -1,0 +1,279 @@
+<Type Name="ConstraintSamples&lt;TEnum&gt;" FullName="ConstraintTests.ConstraintSamples&lt;TEnum&gt;">
+  <TypeSignature Language="C#" Value="public class ConstraintSamples&lt;TEnum&gt; where TEnum : struct, Enum" />
+  <TypeSignature Language="ILAsm" Value=".class public auto ansi beforefieldinit ConstraintSamples`1&lt;struct .ctor (class System.Enum, class System.ValueType) TEnum&gt; extends System.Object" />
+  <TypeSignature Language="VB.NET" Value="Public Class ConstraintSamples(Of TEnum As {Structure, Enum})" />
+  <TypeSignature Language="F#" Value="type ConstraintSamples&lt;'Enum (requires 'Enum : struct and 'Enum :&gt; Enum)&gt; = class" />
+  <TypeSignature Language="C++ CLI" Value="generic &lt;typename TEnum&gt;&#xA; where TEnum : value class, Enum&#xA;public ref class ConstraintSamples" />
+  <AssemblyInfo>
+    <AssemblyName>ValueTypeConstraints</AssemblyName>
+    <AssemblyVersion>0.0.0.0</AssemblyVersion>
+  </AssemblyInfo>
+  <TypeParameters>
+    <TypeParameter Name="TEnum">
+      <Constraints>
+        <ParameterAttribute>DefaultConstructorConstraint</ParameterAttribute>
+        <ParameterAttribute>NotNullableValueTypeConstraint</ParameterAttribute>
+        <BaseTypeName>System.Enum</BaseTypeName>
+        <BaseTypeName>System.ValueType</BaseTypeName>
+      </Constraints>
+    </TypeParameter>
+  </TypeParameters>
+  <Base>
+    <BaseTypeName>System.Object</BaseTypeName>
+  </Base>
+  <Interfaces />
+  <Docs>
+    <typeparam name="TEnum">To be added.</typeparam>
+    <summary>To be added.</summary>
+    <remarks>To be added.</remarks>
+  </Docs>
+  <Members>
+    <Member MemberName=".ctor">
+      <MemberSignature Language="C#" Value="public ConstraintSamples ();" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor() cil managed" />
+      <MemberSignature Language="VB.NET" Value="Public Sub New ()" />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA; ConstraintSamples();" />
+      <MemberType>Constructor</MemberType>
+      <AssemblyInfo>
+        <AssemblyVersion>0.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Parameters />
+      <Docs>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ConstructedType&lt;T&gt;">
+      <MemberSignature Language="C#" Value="public static ConstraintTests.ConstraintSamples&lt;T&gt; ConstructedType&lt;T&gt; () where T : struct, Enum;" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig class ConstraintTests.ConstraintSamples`1&lt;!!T&gt; ConstructedType&lt;struct .ctor (class System.Enum, class System.ValueType) T&gt;() cil managed" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ConstructedType(Of T As {Structure, Enum}) () As ConstraintSamples(Of T)" />
+      <MemberSignature Language="F#" Value="static member ConstructedType : unit -&gt; ConstraintTests.ConstraintSamples&lt;'T (requires 'T : struct and 'T :&gt; Enum)&gt; (requires 'T : struct and 'T :&gt; Enum)" Usage="ConstraintTests.ConstraintSamples&lt;'Enum (requires 'Enum : struct and 'Enum :&gt; System.Enum)&gt;.ConstructedType " />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA;generic &lt;typename T&gt;&#xA; where T : value class, Enum static ConstraintTests::ConstraintSamples&lt;T&gt; ^ ConstructedType();" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyVersion>0.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>ConstraintTests.ConstraintSamples&lt;T&gt;</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="T">
+          <Constraints>
+            <ParameterAttribute>DefaultConstructorConstraint</ParameterAttribute>
+            <ParameterAttribute>NotNullableValueTypeConstraint</ParameterAttribute>
+            <BaseTypeName>System.Enum</BaseTypeName>
+            <BaseTypeName>System.ValueType</BaseTypeName>
+          </Constraints>
+        </TypeParameter>
+      </TypeParameters>
+      <Parameters />
+      <Docs>
+        <typeparam name="T">To be added.</typeparam>
+        <summary>To be added.</summary>
+        <returns>To be added.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="EnumConstraint&lt;T&gt;">
+      <MemberSignature Language="C#" Value="public static void EnumConstraint&lt;T&gt; () where T : struct, Enum;" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig void EnumConstraint&lt;struct .ctor (class System.Enum, class System.ValueType) T&gt;() cil managed" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Sub EnumConstraint(Of T As {Structure, Enum}) ()" />
+      <MemberSignature Language="F#" Value="static member EnumConstraint : unit -&gt; unit (requires 'T : struct and 'T :&gt; Enum)" Usage="ConstraintTests.ConstraintSamples&lt;'Enum (requires 'Enum : struct and 'Enum :&gt; System.Enum)&gt;.EnumConstraint " />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA;generic &lt;typename T&gt;&#xA; where T : value class, Enum static void EnumConstraint();" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyVersion>0.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="T">
+          <Constraints>
+            <ParameterAttribute>DefaultConstructorConstraint</ParameterAttribute>
+            <ParameterAttribute>NotNullableValueTypeConstraint</ParameterAttribute>
+            <BaseTypeName>System.Enum</BaseTypeName>
+            <BaseTypeName>System.ValueType</BaseTypeName>
+          </Constraints>
+        </TypeParameter>
+      </TypeParameters>
+      <Parameters />
+      <Docs>
+        <typeparam name="T">To be added.</typeparam>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="InterfaceConstraint&lt;T&gt;">
+      <MemberSignature Language="C#" Value="public static void InterfaceConstraint&lt;T&gt; () where T : struct, IComparable&lt;T&gt;;" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig void InterfaceConstraint&lt;struct .ctor (class System.IComparable`1&lt;!!T&gt;, class System.ValueType) T&gt;() cil managed" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Sub InterfaceConstraint(Of T As {Structure, IComparable(Of T)}) ()" />
+      <MemberSignature Language="F#" Value="static member InterfaceConstraint : unit -&gt; unit (requires 'T : struct and 'T :&gt; IComparable&lt;'T&gt;)" Usage="ConstraintTests.ConstraintSamples&lt;'Enum (requires 'Enum : struct and 'Enum :&gt; System.Enum)&gt;.InterfaceConstraint " />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA;generic &lt;typename T&gt;&#xA; where T : value class, IComparable&lt;T&gt; static void InterfaceConstraint();" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyVersion>0.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="T">
+          <Constraints>
+            <ParameterAttribute>DefaultConstructorConstraint</ParameterAttribute>
+            <ParameterAttribute>NotNullableValueTypeConstraint</ParameterAttribute>
+            <InterfaceName>System.IComparable&lt;T&gt;</InterfaceName>
+            <BaseTypeName>System.ValueType</BaseTypeName>
+          </Constraints>
+        </TypeParameter>
+      </TypeParameters>
+      <Parameters />
+      <Docs>
+        <typeparam name="T">To be added.</typeparam>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="MultipleInterfaceConstraints&lt;T&gt;">
+      <MemberSignature Language="C#" Value="public static void MultipleInterfaceConstraints&lt;T&gt; () where T : struct, IComparable&lt;T&gt;, IEquatable&lt;T&gt;;" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig void MultipleInterfaceConstraints&lt;struct .ctor (class System.IComparable`1&lt;!!T&gt;, class System.IEquatable`1&lt;!!T&gt;, class System.ValueType) T&gt;() cil managed" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Sub MultipleInterfaceConstraints(Of T As {Structure, IComparable(Of T), IEquatable(Of T)}) ()" />
+      <MemberSignature Language="F#" Value="static member MultipleInterfaceConstraints : unit -&gt; unit (requires 'T : struct and 'T :&gt; IComparable&lt;'T&gt; and 'T :&gt; IEquatable&lt;'T&gt;)" Usage="ConstraintTests.ConstraintSamples&lt;'Enum (requires 'Enum : struct and 'Enum :&gt; System.Enum)&gt;.MultipleInterfaceConstraints " />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA;generic &lt;typename T&gt;&#xA; where T : value class, IComparable&lt;T&gt;, IEquatable&lt;T&gt; static void MultipleInterfaceConstraints();" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyVersion>0.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="T">
+          <Constraints>
+            <ParameterAttribute>DefaultConstructorConstraint</ParameterAttribute>
+            <ParameterAttribute>NotNullableValueTypeConstraint</ParameterAttribute>
+            <InterfaceName>System.IComparable&lt;T&gt;</InterfaceName>
+            <InterfaceName>System.IEquatable&lt;T&gt;</InterfaceName>
+            <BaseTypeName>System.ValueType</BaseTypeName>
+          </Constraints>
+        </TypeParameter>
+      </TypeParameters>
+      <Parameters />
+      <Docs>
+        <typeparam name="T">To be added.</typeparam>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="ReferenceConstraints&lt;T&gt;">
+      <MemberSignature Language="C#" Value="public static void ReferenceConstraints&lt;T&gt; () where T : class, IComparable&lt;T&gt;, new();" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig void ReferenceConstraints&lt;class .ctor (class System.IComparable`1&lt;!!T&gt;) T&gt;() cil managed" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Sub ReferenceConstraints(Of T As {Class, IComparable(Of T), New}) ()" />
+      <MemberSignature Language="F#" Value="static member ReferenceConstraints : unit -&gt; unit (requires 'T : null and 'T :&gt; IComparable&lt;'T&gt; and 'T : (new : unit -&gt; 'T))" Usage="ConstraintTests.ConstraintSamples&lt;'Enum (requires 'Enum : struct and 'Enum :&gt; System.Enum)&gt;.ReferenceConstraints " />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA;generic &lt;typename T&gt;&#xA; where T : class, IComparable&lt;T&gt;, gcnew() static void ReferenceConstraints();" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyVersion>0.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="T">
+          <Constraints>
+            <ParameterAttribute>DefaultConstructorConstraint</ParameterAttribute>
+            <ParameterAttribute>ReferenceTypeConstraint</ParameterAttribute>
+            <InterfaceName>System.IComparable&lt;T&gt;</InterfaceName>
+          </Constraints>
+        </TypeParameter>
+      </TypeParameters>
+      <Parameters />
+      <Docs>
+        <typeparam name="T">To be added.</typeparam>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="StructConstraint&lt;T&gt;">
+      <MemberSignature Language="C#" Value="public static void StructConstraint&lt;T&gt; () where T : struct;" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig void StructConstraint&lt;struct .ctor (class System.ValueType) T&gt;() cil managed" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Sub StructConstraint(Of T As Structure) ()" />
+      <MemberSignature Language="F#" Value="static member StructConstraint : unit -&gt; unit (requires 'T : struct)" Usage="ConstraintTests.ConstraintSamples&lt;'Enum (requires 'Enum : struct and 'Enum :&gt; System.Enum)&gt;.StructConstraint " />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA;generic &lt;typename T&gt;&#xA; where T : value class static void StructConstraint();" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyVersion>0.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="T">
+          <Constraints>
+            <ParameterAttribute>DefaultConstructorConstraint</ParameterAttribute>
+            <ParameterAttribute>NotNullableValueTypeConstraint</ParameterAttribute>
+            <BaseTypeName>System.ValueType</BaseTypeName>
+          </Constraints>
+        </TypeParameter>
+      </TypeParameters>
+      <Parameters />
+      <Docs>
+        <typeparam name="T">To be added.</typeparam>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="Unconstrained&lt;T&gt;">
+      <MemberSignature Language="C#" Value="public static void Unconstrained&lt;T&gt; ();" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig void Unconstrained&lt;T&gt;() cil managed" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Sub Unconstrained(Of T) ()" />
+      <MemberSignature Language="F#" Value="static member Unconstrained : unit -&gt; unit" Usage="ConstraintTests.ConstraintSamples&lt;'Enum (requires 'Enum : struct and 'Enum :&gt; System.Enum)&gt;.Unconstrained " />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA;generic &lt;typename T&gt;&#xA; static void Unconstrained();" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyVersion>0.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="T" />
+      </TypeParameters>
+      <Parameters />
+      <Docs>
+        <typeparam name="T">To be added.</typeparam>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="UnmanagedConstraint&lt;T&gt;">
+      <MemberSignature Language="C#" Value="public static void UnmanagedConstraint&lt;T&gt; () where T : struct;" />
+      <MemberSignature Language="ILAsm" Value=".method public static hidebysig void UnmanagedConstraint&lt;struct .ctor (class System.ValueType) T&gt;() cil managed" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Sub UnmanagedConstraint(Of T As Structure) ()" />
+      <MemberSignature Language="F#" Value="static member UnmanagedConstraint : unit -&gt; unit (requires 'T : struct)" Usage="ConstraintTests.ConstraintSamples&lt;'Enum (requires 'Enum : struct and 'Enum :&gt; System.Enum)&gt;.UnmanagedConstraint " />
+      <MemberSignature Language="C++ CLI" Value="public:&#xA;generic &lt;typename T&gt;&#xA; where T : value class static void UnmanagedConstraint();" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyVersion>0.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Void</ReturnType>
+      </ReturnValue>
+      <TypeParameters>
+        <TypeParameter Name="T">
+          <Constraints>
+            <ParameterAttribute>DefaultConstructorConstraint</ParameterAttribute>
+            <ParameterAttribute>NotNullableValueTypeConstraint</ParameterAttribute>
+            <BaseTypeName>System.ValueType</BaseTypeName>
+          </Constraints>
+        </TypeParameter>
+      </TypeParameters>
+      <Parameters />
+      <Docs>
+        <typeparam name="T">To be added.</typeparam>
+        <summary>To be added.</summary>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+  </Members>
+</Type>
