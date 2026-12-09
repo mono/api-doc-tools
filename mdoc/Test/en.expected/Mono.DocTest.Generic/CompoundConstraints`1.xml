@@ -2,9 +2,9 @@
   <TypeSignature Language="C#" Value="public class CompoundConstraints&lt;NGparam&gt; where NGparam : class, new()" />
   <TypeSignature Language="ILAsm" Value=".class public auto ansi beforefieldinit CompoundConstraints`1&lt;class .ctor NGparam&gt; extends System.Object" />
   <TypeSignature Language="DocId" Value="T:Mono.DocTest.Generic.CompoundConstraints`1" />
-  <TypeSignature Language="VB.NET" Value="Public Class CompoundConstraints(Of NGparam)" />
+  <TypeSignature Language="VB.NET" Value="Public Class CompoundConstraints(Of NGparam As {Class, New})" />
   <TypeSignature Language="F#" Value="type CompoundConstraints&lt;'NGparam (requires 'NGparam : null and 'NGparam : (new : unit -&gt; 'NGparam))&gt; = class" />
-  <TypeSignature Language="C++ CLI" Value="generic &lt;typename NGparam&gt;&#xA; where NGparam : class, gcnew()public ref class CompoundConstraints" />
+  <TypeSignature Language="C++ CLI" Value="generic &lt;typename NGparam&gt;&#xA; where NGparam : class, gcnew()&#xA;public ref class CompoundConstraints" />
   <AssemblyInfo>
     <AssemblyName>DocTest</AssemblyName>
     <AssemblyVersion>0.0.0.0</AssemblyVersion>
