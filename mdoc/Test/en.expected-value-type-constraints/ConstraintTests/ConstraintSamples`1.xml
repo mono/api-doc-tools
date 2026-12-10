@@ -1,7 +1,7 @@
 <Type Name="ConstraintSamples&lt;TEnum&gt;" FullName="ConstraintTests.ConstraintSamples&lt;TEnum&gt;">
   <TypeSignature Language="C#" Value="public class ConstraintSamples&lt;TEnum&gt; where TEnum : struct, Enum" />
   <TypeSignature Language="ILAsm" Value=".class public auto ansi beforefieldinit ConstraintSamples`1&lt;struct .ctor (class System.Enum, class System.ValueType) TEnum&gt; extends System.Object" />
-  <TypeSignature Language="VB.NET" Value="Public Class ConstraintSamples(Of TEnum As {Structure, Enum})" />
+  <TypeSignature Language="VB.NET" Value="Public Class ConstraintSamples(Of TEnum As Structure)" />
   <TypeSignature Language="F#" Value="type ConstraintSamples&lt;'Enum (requires 'Enum : struct and 'Enum :&gt; Enum)&gt; = class" />
   <TypeSignature Language="C++ CLI" Value="generic &lt;typename TEnum&gt;&#xA; where TEnum : value class, Enum&#xA;public ref class ConstraintSamples" />
   <AssemblyInfo>
@@ -46,7 +46,7 @@
     <Member MemberName="ConstructedType&lt;T&gt;">
       <MemberSignature Language="C#" Value="public static ConstraintTests.ConstraintSamples&lt;T&gt; ConstructedType&lt;T&gt; () where T : struct, Enum;" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig class ConstraintTests.ConstraintSamples`1&lt;!!T&gt; ConstructedType&lt;struct .ctor (class System.Enum, class System.ValueType) T&gt;() cil managed" />
-      <MemberSignature Language="VB.NET" Value="Public Shared Function ConstructedType(Of T As {Structure, Enum}) () As ConstraintSamples(Of T)" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Function ConstructedType(Of T As Structure) () As ConstraintSamples(Of T)" />
       <MemberSignature Language="F#" Value="static member ConstructedType : unit -&gt; ConstraintTests.ConstraintSamples&lt;'T (requires 'T : struct and 'T :&gt; Enum)&gt; (requires 'T : struct and 'T :&gt; Enum)" Usage="ConstraintTests.ConstraintSamples&lt;'Enum (requires 'Enum : struct and 'Enum :&gt; System.Enum)&gt;.ConstructedType " />
       <MemberSignature Language="C++ CLI" Value="public:&#xA;generic &lt;typename T&gt;&#xA; where T : value class, Enum static ConstraintTests::ConstraintSamples&lt;T&gt; ^ ConstructedType();" />
       <MemberType>Method</MemberType>
@@ -77,7 +77,7 @@
     <Member MemberName="EnumConstraint&lt;T&gt;">
       <MemberSignature Language="C#" Value="public static void EnumConstraint&lt;T&gt; () where T : struct, Enum;" />
       <MemberSignature Language="ILAsm" Value=".method public static hidebysig void EnumConstraint&lt;struct .ctor (class System.Enum, class System.ValueType) T&gt;() cil managed" />
-      <MemberSignature Language="VB.NET" Value="Public Shared Sub EnumConstraint(Of T As {Structure, Enum}) ()" />
+      <MemberSignature Language="VB.NET" Value="Public Shared Sub EnumConstraint(Of T As Structure) ()" />
       <MemberSignature Language="F#" Value="static member EnumConstraint : unit -&gt; unit (requires 'T : struct and 'T :&gt; Enum)" Usage="ConstraintTests.ConstraintSamples&lt;'Enum (requires 'Enum : struct and 'Enum :&gt; System.Enum)&gt;.EnumConstraint " />
       <MemberSignature Language="C++ CLI" Value="public:&#xA;generic &lt;typename T&gt;&#xA; where T : value class, Enum static void EnumConstraint();" />
       <MemberType>Method</MemberType>

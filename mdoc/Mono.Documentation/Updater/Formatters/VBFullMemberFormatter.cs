@@ -272,7 +272,10 @@ namespace Mono.Documentation.Updater
             }
 
             GenericParameterAttributes attrs = genArg.Attributes;
-            IList<TypeReference> constraints = GetExplicitTypeConstraints(genArg);
+            // VB cannot express an enum type constraint.
+            IList<TypeReference> constraints = GetExplicitTypeConstraints(genArg)
+                .Where(constraint => constraint.GetElementType().FullName != "System.Enum")
+                .ToList();
             if (attrs == GenericParameterAttributes.NonVariant && constraints.Count == 0)
                 return;
 

@@ -67,6 +67,8 @@ The value-type constraint regression can be run with
 It requires the .NET SDK to compile the C# 7.3 enum/unmanaged constraint fixture.
 The check generates C#, VB.NET, F# and C++/CLI signatures and compares the XML
 before and after a second update, including plain `struct` and reference-type controls.
+For `struct, Enum`, VB.NET shows `As Structure` because VB does not support
+enum constraints. The structured XML still records `System.Enum`.
 
 ### Pull Request
 
