@@ -418,11 +418,7 @@ namespace Mono.Documentation.Updater
             {
                 GenericParameterAttributes attrs = genArg.Attributes;
 
-#if NEW_CECIL
-                Mono.Collections.Generic.Collection<GenericParameterConstraint> constraints = genArg.Constraints;
-#else
-                IList<TypeReference> constraints = genArg.Constraints;
-#endif
+                IList<TypeReference> constraints = GetExplicitTypeConstraints(genArg);
                 if (attrs == GenericParameterAttributes.NonVariant && constraints.Count == 0)
                     continue;
                 
@@ -443,15 +439,11 @@ namespace Mono.Documentation.Updater
                 {
                     constraintStrings.Add($"{genericName} : struct");
                 }
-                if (constraints.Count > 0 && !isvt)
+                if (constraints.Count > 0)
                 {
                     foreach (var typeReference in constraints)
                     {
-#if NEW_CECIL
-                        constraintStrings.Add($"{genericName} :> {GetTypeName(typeReference.ConstraintType)}");
-#else
                         constraintStrings.Add($"{genericName} :> {GetTypeName(typeReference)}");
-#endif
                     }
                 }
                 if (isnew && !isvt)

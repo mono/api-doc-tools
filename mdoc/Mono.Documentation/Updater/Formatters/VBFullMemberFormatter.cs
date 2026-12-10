@@ -243,8 +243,12 @@ namespace Mono.Documentation.Updater
                         var genArg = genArgs[argIdx++];
                         _AppendTypeName(buf, genArg, context, useTypeProjection: useTypeProjection);
                         var genericParameter = genArg as GenericParameter;
-                        if (genericParameter != null)
+                        if (genericParameter != null && type is TypeDefinition && !isTypeofOperator)
+                        {
+                            MemberFormatterState = origState;
                             AppendConstraints(buf, genericParameter);
+                            MemberFormatterState = MemberFormatterState.WithinGenericTypeParameters;
+                        }
                     }
                     MemberFormatterState = origState;
                     buf.Append(GenericTypeContainer[1]);
@@ -268,11 +272,10 @@ namespace Mono.Documentation.Updater
             }
 
             GenericParameterAttributes attrs = genArg.Attributes;
-#if NEW_CECIL
-            Mono.Collections.Generic.Collection<GenericParameterConstraint> constraints = genArg.Constraints;
-#else
-            IList<TypeReference> constraints = genArg.Constraints;
-#endif
+            // VB cannot express an enum type constraint.
+            IList<TypeReference> constraints = GetExplicitTypeConstraints(genArg)
+                .Where(constraint => constraint.GetElementType().FullName != "System.Enum")
+                .ToList();
             if (attrs == GenericParameterAttributes.NonVariant && constraints.Count == 0)
                 return;
 
@@ -283,10 +286,10 @@ namespace Mono.Documentation.Updater
 
             if (!isref && !isvt && !isnew && constraints.Count == 0)
                 return;
-            int constraintsCount = Convert.ToInt32(isref) + Convert.ToInt32(isvt) + Convert.ToInt32(isnew) + constraints.Count;
+            int constraintsCount = Convert.ToInt32(isref) + Convert.ToInt32(isvt) + Convert.ToInt32(isnew && !isvt) + constraints.Count;
             buf.Append(" As ");
 
-            if (constraintsCount > 1 && !isvt)
+            if (constraintsCount > 1)
                 buf.Append("{");
             if (isref)
             {
@@ -298,20 +301,14 @@ namespace Mono.Documentation.Updater
                 buf.Append("Structure");
                 comma = true;
             }
-            if (constraints.Count > 0 && !isvt)
+            if (constraints.Count > 0)
             {
                 if (comma)
                     buf.Append(", ");
 
-#if NEW_CECIL
-                buf.Append(GetTypeName(constraints[0].ConstraintType));
-                for (int i = 1; i < constraints.Count; ++i)
-                    buf.Append(", ").Append(GetTypeName(constraints[i].ConstraintType));
-#else
                 buf.Append(GetTypeName(constraints[0]));
                 for (int i = 1; i < constraints.Count; ++i)
                     buf.Append(", ").Append(GetTypeName(constraints[i]));
-#endif
             }
             if (isnew && !isvt)
             {
@@ -319,7 +316,7 @@ namespace Mono.Documentation.Updater
                     buf.Append(", ");
                 buf.Append("New");
             }
-            if (constraintsCount > 1 && !isvt)
+            if (constraintsCount > 1)
                 buf.Append("}");
         }
 

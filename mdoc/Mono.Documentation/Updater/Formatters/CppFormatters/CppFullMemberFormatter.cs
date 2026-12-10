@@ -351,7 +351,11 @@ namespace Mono.Documentation.Updater.Formatters.CppFormatters
         {
             if (type.GenericParameters.Count == 0)
                 return buf;
-            return AppendConstraints (buf, type.GenericParameters);
+            int start = buf.Length;
+            AppendConstraints (buf, type.GenericParameters);
+            if (buf.Length > start)
+                buf.Append (GetLineEnding ());
+            return buf;
         }
         
         private StringBuilder AppendConstraints (StringBuilder buf, IList<GenericParameter> genArgs)
@@ -359,11 +363,7 @@ namespace Mono.Documentation.Updater.Formatters.CppFormatters
             foreach (GenericParameter genArg in genArgs)
             {
                 GenericParameterAttributes attrs = genArg.Attributes;
-#if NEW_CECIL
-                Mono.Collections.Generic.Collection<GenericParameterConstraint> constraints = genArg.Constraints;
-#else
-                IList<TypeReference> constraints = genArg.Constraints;
-#endif
+                IList<TypeReference> constraints = GetExplicitTypeConstraints(genArg);
                 if (attrs == GenericParameterAttributes.NonVariant && constraints.Count == 0)
                     continue;
 
@@ -385,20 +385,14 @@ namespace Mono.Documentation.Updater.Formatters.CppFormatters
                     buf.Append("value class");
                     comma = true;
                 }
-                if (constraints.Count > 0 && !isvt)
+                if (constraints.Count > 0)
                 {
                     if (comma)
                         buf.Append(", ");
 
-#if NEW_CECIL
-                    buf.Append(GetTypeName (constraints[0].ConstraintType));
-                    for (int i = 1; i < constraints.Count; ++i)
-                        buf.Append(", ").Append(GetTypeName (constraints[i].ConstraintType));
-#else
                     buf.Append(GetTypeName (constraints[0]));
                     for (int i = 1; i < constraints.Count; ++i)
                         buf.Append(", ").Append(GetTypeName (constraints[i]));
-#endif
                 }
                 if (isnew && !isvt)
                 {
